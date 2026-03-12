@@ -7,12 +7,15 @@ const router = new Hono();
 router.get("/", async (c) => {
   const title = "Home";
   const page = "src/views/home.ejs";
+  const { req, res } = c;
+  const skip = req.query().skip ?? 0
+  const limit = req.query().limit ?? 30
+  const props = { skip, limit, title }
   try {
-    const { req, res } = c;
     const isHtmx = req.header("HX-Request") === "true";
     const products = await getProducts(req.param());
-    const productsGrid = await buildProducts(products.products);
-    const pageHTML = buildPage(page, { title, content: productsGrid });
+    const productsGrid = await buildProducts(products.products, products.total, Number(skip), products.limit);
+    const pageHTML = buildPage(page, { content: productsGrid, ...props });
     return c.html(pageHTML);
   } catch (error) {
     const pageHTML = await buildPage(page, {

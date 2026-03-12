@@ -57,3 +57,36 @@
   <% }) %>
 
 </section>
+
+<!-- PAGINATION -->
+
+<div class="pagination">
+
+  <% const prevSkip = Math.max(skip - limit, 0) %>
+  <% const nextSkip = skip + limit %>
+
+  <button
+    class="pagination-btn"
+    hx-get="/products?limit=<%= limit %>&skip=<%= prevSkip %>"
+    hx-target="#products-wrapper"
+    hx-swap="outerHTML"
+    <%= skip === 0 ? 'disabled' : '' %>>
+    ← Previous
+  </button>
+
+  <span class="pagination-info">
+    Showing <%= skip + 1 %> -
+    <%= Math.min(skip + limit, total) %>
+    of <%= total %>
+  </span>
+
+  <button
+    class="pagination-btn"
+    hx-get="/products?limit=<%= limit %>&skip=<%= nextSkip %>"
+    hx-target="#products-wrapper"
+    hx-swap="outerHTML"
+    <%= nextSkip >= total ? 'disabled' : '' %>>
+    Next →
+  </button>
+
+</div>
