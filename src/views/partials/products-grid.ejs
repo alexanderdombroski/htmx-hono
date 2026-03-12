@@ -1,0 +1,59 @@
+<section 
+  id="products-grid"
+  class="products-grid"
+  hx-get="/products"
+  hx-trigger="load"
+  hx-swap="innerHTML">
+
+  <% products.forEach(product => { %>
+    <article class="product-card">
+
+      <img 
+        src="<%= product.thumbnail %>" 
+        alt="<%= product.title %>"
+        class="product-image"
+      />
+
+      <div class="product-content">
+        <h3 class="product-title"><%= product.title %></h3>
+
+        <p class="product-description">
+          <%= product.description %>
+        </p>
+
+        <div class="product-meta">
+
+          <span class="product-price">
+            $<%= product.price.toFixed(2) %>
+          </span>
+
+          <span class="product-rating">
+            ⭐ <%= product.rating %>
+          </span>
+
+        </div>
+
+        <div class="product-footer">
+
+          <span class="product-stock">
+            <%= product.availabilityStatus %>
+          </span>
+
+          <button
+            class="product-button"
+            hx-get="/products/<%= product.id %>"
+            hx-target="#product-modal"
+            hx-swap="innerHTML">
+
+            View Details
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+  <% }) %>
+
+</section>
