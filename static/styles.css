@@ -14,11 +14,8 @@ body {
   height: 100vh;
 }
 
-/* Container */
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
+#content {
+  padding-inline: 2rem;
 }
 
 /* ===========================================
@@ -29,6 +26,12 @@ body {
   background-color: #4caf50;
   color: white;
   padding: 1rem 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .site-header h1 {
